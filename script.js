@@ -99,7 +99,7 @@ let data = [
     price: 6.5,
   },
 ];
-
+let selectedProducts = [];
 const cardsDiv = document.querySelector(".cards");
 
 // cardsDiv.innerHTML = cardElement;
@@ -117,7 +117,7 @@ for (let item of data) {
             <div class="info">
               <p>${item.category}</p>
               <h3>${item.name}</h3>
-              <span>${item.price.toFixed(2)}</span>
+              <h4>$${item.price.toFixed(2)}</h4>
             </div>
           </div>`;
   finalString = finalString + cardElement;
@@ -129,6 +129,28 @@ for (let item of addToCardButtons) {
   item.addEventListener("click", () => {
     item.classList.add("hidden");
     item.nextElementSibling.classList.remove("hidden");
+
+    let parentCard = item.parentElement;
+    let prodactName = parentCard.querySelector("h3").textContent;
+    let prodactPrice = +parentCard
+      .querySelector("h4")
+      .textContent.replace("$", "");
+    let prodactQuantity = 1;
+
+    let newObject = {
+      name: prodactName,
+      price: prodactPrice,
+      quantity: prodactQuantity,
+    };
+
+    selectedProducts.push(newObject);
+
+    console.log(selectedProducts);
+
+    // console.log(parentCard);
+    // console.log(prodactName);
+    // console.log(prodactPrice);
+    // console.log(newObject);
   });
 }
 const quantity_buttons = document.querySelectorAll(".quantity_button");
@@ -138,16 +160,40 @@ for (let item of quantity_buttons) {
   const quantitySpan = item.querySelector(".quantity");
 
   let quantity = 1;
+  let parentCard = item.parentElement;
+  let prodactName = parentCard.querySelector("h3").textContent;
+
   incrementButton.addEventListener("click", () => {
     quantity++;
     quantitySpan.textContent = quantity;
+   
+    selectedProducts.map((item) => {
+      item.name === prodactName && item.quantity++;
+      // console.log(item);
+    });
+
+    // console.log(parentCard);
+    // console.log(prodactName);
+    console.log(selectedProducts);
+    
   });
   decrementButton.addEventListener("click", () => {
-    if (quantity ===1){
-        item.classList.add("hidden")
-        item.previousElementSibling.classList.remove("hidden")
-        return
+    if (quantity === 1) {
+      item.classList.add("hidden");
+      item.previousElementSibling.classList.remove("hidden");
+      selectedProducts =selectedProducts.filter((item) => {
+        return item.name !== prodactName
+      })
+      console.log(selectedProducts);
+      
+      return;
     }
+    selectedProducts.map((item) => {
+      item.name === prodactName && item.quantity--;
+      console.log(item);
+    });
+    console.log(selectedProducts);
+    
     quantity--;
     quantitySpan.textContent = quantity;
   });

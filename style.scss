@@ -8,7 +8,6 @@ body {
   min-height: 100vh;
 }
 
-
 main {
   padding: 88px 112px;
   background-color: #fcf8f6;
@@ -85,12 +84,11 @@ main {
     width: 160px;
     height: 46px;
     justify-content: space-evenly;
-  
+
     img {
       width: 10px;
-    
     }
-  
+
     color: #fff;
     font-family: "Red Hat Text";
     font-size: 14px;
@@ -100,7 +98,6 @@ main {
   }
   .info {
     margin-top: 38px;
-  
 
     color: #87635a;
 
@@ -119,8 +116,8 @@ main {
     font-weight: 600;
     line-height: normal;
   }
-  span {
-    color: var #c73b0f;
+  h4 {
+    color: #c73b0f;
 
     font-family: "Red Hat Text";
     font-size: 16px;
@@ -129,8 +126,8 @@ main {
     line-height: normal;
   }
 }
-.hidden{
-    display: none !important;
+.hidden {
+  display: none !important;
 }
 @font-face {
   font-family: "Red Hat Text";
