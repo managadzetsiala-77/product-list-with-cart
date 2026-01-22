@@ -8,14 +8,30 @@
     <title>Document</title>
   </head>
   <body>
-   
     <main>
       <section class="products">
         <h2>Desserts</h2>
-        <div class="cards">
-        </div>
+        <div class="cards"></div>
       </section>
-      <aside class="cart"></aside>
+      <aside class="cart">
+        <h3 class="total_quantity">Your Cart</h3>
+        <div class="cart_items"></div>
+        <section class="firstCart">
+          <img src="./assets/images/illustration-empty-cart.svg" alt="" />
+          <h3>Your added items will appear here</h3>
+        </section>
+        <section class="cartHidden hidden">
+          <div class="order">
+            <span>Order Total</span>
+            <h2 class="total_price"></h2>
+          </div>
+          <div class="carbon">
+            <img src="./assets/images/icon-carbon-neutral.svg" alt="" />
+            <p>This is a <span> carbon-neutral</span> delivery</p>
+          </div>
+          <button class="cartBtn">Confirm Order</button>
+        </section>
+      </aside>
     </main>
   </body>
 </html>

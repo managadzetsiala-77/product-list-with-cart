@@ -99,12 +99,56 @@ let data = [
     price: 6.5,
   },
 ];
-let selectedProducts = [];
-const cardsDiv = document.querySelector(".cards");
+let selectedProducts = []; // შევქმენით ცარიელი მასივი სადაც მოთავსდება შერჩეული პროდუქტები
+const cardsDiv = document.querySelector(".cards"); // შევქმენით ცვლადი რომელის  ამოოიღებს html კოდიდან ამ კლასისი დივს
+const basketDiv = document.querySelector(".cart_items");
+let totalPrice = document.querySelector(".total_price");
+let yourCart = document.querySelector(".total_quantity");
+let firstCart = document.querySelector(".firstCart");
+let order = document.querySelector(".cartHidden");
 
-// cardsDiv.innerHTML = cardElement;
-let finalString = ``;
+function calculateQvantity() {
+  let totalQuantity = selectedProducts.reduce((acc, item) => {
+    return (acc = acc + item.quantity);
+  }, 0);
+  yourCart.textContent = `Your Cart (${totalQuantity})`;
+}
+
+function calculateFinalPrice() {
+  let total = selectedProducts.reduce((acc, item) => {
+    return (acc = acc + item.price * item.quantity);
+  }, 0);
+  totalPrice.innerHTML = ` $${total.toFixed(2)}`;
+}
+
+function renderBasket(product) {
+  let basketString = ``;
+  selectedProducts.forEach((item) => {
+    let selectedProdTemplate = `
+
+    <div class="selected_product">
+            <h3 class="selectName">${item.name}</h3>
+            <span class="selectQuantity"> ${item.quantity}x</span>
+            <span class="selectPrice"> @ $${item.price.toFixed(2)}</span>
+            <span class="selectTotal">$${(item.quantity * item.price).toFixed(
+              2
+            )}</span>
+
+          </div>
+  
+  `;
+
+    basketString = basketString + selectedProdTemplate;
+  });
+
+  basketDiv.innerHTML = basketString;
+  calculateFinalPrice();
+  calculateQvantity();
+}
+
+let finalString = ``; //შევქმენით ცარიელი ცვლადი სადაც ჩავარდება ციკლით გადავლილი და მნიშვნელობა შეცვლილი ელემენტები
 for (let item of data) {
+  //ამ ციკლის მეშვეობით დივში ვცლით არსებულ მნიშვნელობებს მოცემული მასივიდან არსებული მონაცემებით
   const cardElement = ` 
  <div class="card">
             <img src=${item.image.desktop} alt=${item.name}>
@@ -119,22 +163,25 @@ for (let item of data) {
               <h3>${item.name}</h3>
               <h4>$${item.price.toFixed(2)}</h4>
             </div>
-          </div>`;
-  finalString = finalString + cardElement;
+          </div>
+          `;
+  finalString = finalString + cardElement; // უკვე შეცლილი მონაცემები რომელიც ჩავარდება ცარიელ ცლადში
 }
-cardsDiv.innerHTML = finalString;
-const addToCardButtons = document.querySelectorAll(".addToCard");
+cardsDiv.innerHTML = finalString; //შეცვლილი მონაცემები გამოჩნდება ჰტმლ სი
+
+const addToCardButtons = document.querySelectorAll(".addToCard"); // შევქმენით ცლადი ყველა ღილაკისთვის
 
 for (let item of addToCardButtons) {
+  // ღილაკზე ხელის დაჭერისას ვაქრობთ ღილაკ კარტ და ვაჩენთ ღილაკს კვანტიტი
   item.addEventListener("click", () => {
     item.classList.add("hidden");
     item.nextElementSibling.classList.remove("hidden");
 
-    let parentCard = item.parentElement;
+    let parentCard = item.parentElement; //ღილაკზე დაჭერისას ამ კონკრეტული item-ის მშობელი ანუ  div-ისთვის ვქმით ცვადს
     let prodactName = parentCard.querySelector("h3").textContent;
-    let prodactPrice = +parentCard
+    let prodactPrice = +parentCard //გარდავქმნით ნამბერად
       .querySelector("h4")
-      .textContent.replace("$", "");
+      .textContent.replace("$", ""); //ფასს მოყვება დოლარის ნიშანი ვცვლით ცარიელით
     let prodactQuantity = 1;
 
     let newObject = {
@@ -143,9 +190,11 @@ for (let item of addToCardButtons) {
       quantity: prodactQuantity,
     };
 
-    selectedProducts.push(newObject);
-
+    selectedProducts.push(newObject); //ეველა ახალი მონაცემის დამატება ცარიელ მასივში ზემოთ შექმნილ selectedProducts
+    renderBasket();
     console.log(selectedProducts);
+    firstCart.classList.add("hidden");
+    order.classList.remove("hidden");
 
     // console.log(parentCard);
     // console.log(prodactName);
@@ -153,48 +202,60 @@ for (let item of addToCardButtons) {
     // console.log(newObject);
   });
 }
-const quantity_buttons = document.querySelectorAll(".quantity_button");
+const quantity_buttons = document.querySelectorAll(".quantity_button"); //ვქმნით ცვლადს ვიჭერთ ღილაკს კვანტიტი და გადავუვლით ამოვიღებთ მომატება, მოკლების და რაოდენობის ღილაკს
 for (let item of quantity_buttons) {
   const decrementButton = item.querySelector(".decrement");
   const incrementButton = item.querySelector(".increment");
   const quantitySpan = item.querySelector(".quantity");
 
-  let quantity = 1;
+  let quantity = 1; // ცლადი რომელიც  საწყის რაოდენობას აძლევს 1
   let parentCard = item.parentElement;
-  let prodactName = parentCard.querySelector("h3").textContent;
+  let prodactName = parentCard.querySelector("h3").textContent; //item -ის მშობლიდან ანუ დივიდან კონკრეტულ ელემენტს
 
   incrementButton.addEventListener("click", () => {
+    //მომატების ღილაკზე დაჭერისას გვიმატებს 1-ით
     quantity++;
-    quantitySpan.textContent = quantity;
-   
+    quantitySpan.textContent = quantity; //სპანში  გამოაქვს შეცვლილი გაზრდილი რაოდენობა
+
     selectedProducts.map((item) => {
+      //მასივში არსებულ ყველა ელემენტს გადაუვლის სადაც არჩეული პროდუქტის სახელი დაემთხვევა არსებულ სახელის მიუმატებს რაოდენობას 1
       item.name === prodactName && item.quantity++;
+      if (item.quantity === 10) {
+        incrementButton.classList.add("hidden");
+      }
       // console.log(item);
     });
+    renderBasket();
 
     // console.log(parentCard);
     // console.log(prodactName);
     console.log(selectedProducts);
-    
   });
   decrementButton.addEventListener("click", () => {
+    //რაოდენობის დაკლების ღილაკზე დაჭერისას აკლებს 1-ით
     if (quantity === 1) {
-      item.classList.add("hidden");
+      item.classList.add("hidden"); //თუ რაოდენობა უკვე 1-ის ტოლი და რაოდენობას აკლედ ქრება ღილაკი ანუ თუ სახელი აღარ ემთხვევა არჩეულ სახელს ქრება ღილაკი
       item.previousElementSibling.classList.remove("hidden");
-      selectedProducts =selectedProducts.filter((item) => {
-        return item.name !== prodactName
-      })
+      selectedProducts = selectedProducts.filter((item) => {
+        return item.name !== prodactName;
+      });
+
       console.log(selectedProducts);
-      
+      renderBasket();
       return;
     }
     selectedProducts.map((item) => {
+      // თყ ღილაკზე + დაჭერისას სახელი ემთხვევა არჩეულ სახელს გასრდის რაოდენობას 1-ით
       item.name === prodactName && item.quantity--;
+      if (item.quantity < 10) {
+        incrementButton.classList.remove("hidden");
+      }
       console.log(item);
     });
+    renderBasket();
     console.log(selectedProducts);
-    
-    quantity--;
+
+    quantity--; //რაოდენობის მიკლება და სპანში გამოტანა
     quantitySpan.textContent = quantity;
   });
 }

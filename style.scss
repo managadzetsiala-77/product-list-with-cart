@@ -133,3 +133,140 @@ main {
   font-family: "Red Hat Text";
   src: url(./assets/fonts/RedHatText-VariableFont_wght.ttf);
 }
+.cart {
+  min-width: 384px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  .total_quantity {
+    color: #c73b0f;
+    font-family: "Red Hat Text";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+  .selectName {
+    color: #260f08;
+    font-family: "Red Hat Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-bottom: 8px;
+  }
+  .selectQuantity {
+    color: #c73b0f;
+    font-family: "Red Hat Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+  .selectPrice {
+    color: #87635a;
+    font-family: "Red Hat Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0 8px;
+  }
+  .selectTotal {
+    color: #87635a;
+    font-family: "Red Hat Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+  .selected_product {
+    border-bottom: 1px solid #f5eeec;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+}
+.firstCart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 0;
+  h3 {
+    color: #87635a;
+    text-align: center;
+    font-family: "Red Hat Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+}
+.cartHidden {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  .order {
+    display: flex;
+    justify-content: space-between;
+    // align-items: center;
+  }
+  span {
+    color: #260f08;
+
+    font-family: "Red Hat Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .total_price {
+    color: #260f08;
+    font-family: "Red Hat Text";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .carbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: #fcf8f6;
+    gap: 8px;
+    border-radius: 8px;
+    p {
+      color: #260f08;
+      font-family: "Red Hat Text";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+    span {
+      color: #260f08;
+      font-family: "Red Hat Text";
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: normal;
+    }
+  }
+  .cartBtn {
+    width: 100%;
+    min-height: 53px;
+    background-color: #c73b0f;
+    border-radius: 998px;
+    color: #fff;
+    font-family: "Red Hat Text";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+}
